@@ -30,6 +30,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  alternates: { types: { 'application/rss+xml': '/rss.xml' } },
   metadataBase: new URL(brand.websiteUrl),
   title: "AniManga Wire — Anime News, Manga Updates & Release Dates",
   description: brand.description,
