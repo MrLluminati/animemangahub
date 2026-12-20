@@ -13,8 +13,8 @@ import { getTopManga, getTrendingAnime } from "@/lib/api";
 export default async function HomePage() {
   const articles = getPublishedArticles().slice(0, 6);
   const [anime, manga] = await Promise.all([
-    getTrendingAnime(),
-    getTopManga()
+    getTrendingAnime().catch(() => []),
+    getTopManga().catch(() => [])
   ]);
 
   return (
