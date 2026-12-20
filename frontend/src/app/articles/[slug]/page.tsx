@@ -1,3 +1,4 @@
+import { brand } from '@/config/brand';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getArticle, getPublishedArticles } from '../../../lib/editorial';
@@ -17,6 +18,7 @@ export default function ArticlePage({ params }: Props) {
   if (!article) notFound();
   return <div className="mx-auto max-w-3xl px-4 py-10">
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({'@context':'https://schema.org','@type':article.category === 'news' ? 'NewsArticle' : 'Article',headline:article.title,description:article.summary,datePublished:article.publishedAt,dateModified:article.updatedAt || article.publishedAt,author:{'@type':'Organization',name:article.author},publisher:{'@type':'Organization',name:brand.brandName},mainEntityOfPage:new URL('/articles/'+article.slug,brand.websiteUrl).href,...(article.image ? {image:new URL(article.image.src,brand.websiteUrl).href}: {})}).replace(/</g,'\\u003c')}} />
       <header>
         <p>{article.category}</p>
         <h1 className="text-3xl font-bold">{article.title}</h1>
