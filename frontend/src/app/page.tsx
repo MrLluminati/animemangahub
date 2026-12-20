@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublishedArticles } from "@/lib/editorial";
 
 import { SurfaceLogo } from "@/components/brand/SurfaceLogo";
 import { SearchBox } from "@/components/search/SearchBox";
@@ -10,9 +11,10 @@ import { brand } from "@/config/brand";
 import { getTopManga, getTrendingAnime } from "@/lib/api";
 
 export default async function HomePage() {
+  const articles = getPublishedArticles().slice(0, 6);
   const [anime, manga] = await Promise.all([
-    getTrendingAnime(),
-    getTopManga()
+    getTrendingAnime().catch(() => []),
+    getTopManga().catch(() => [])
   ]);
 
   return (
@@ -53,6 +55,11 @@ export default async function HomePage() {
         </div>
       </SurfaceCard>
 
+      {articles.length > 0 && <section>
+        <h2 className="anipulse-heading mb-5 text-2xl">Latest articles</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{articles.map(article => <SurfaceCard key={article.slug} className="p-5"><p className="text-sm">{article.category}</p><h3 className="text-xl font-semibold"><Link href={"/articles/" + article.slug}>{article.title}</Link></h3><p className="mt-2">{article.summary}</p></SurfaceCard>)}</div>
+        <Link href="/articles" className="mt-4 inline-block underline">All articles</Link>
+      </section>}
       <section>
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>

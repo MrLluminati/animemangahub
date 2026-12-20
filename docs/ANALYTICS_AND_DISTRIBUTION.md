@@ -1,0 +1,3 @@
+# Analytics and distribution
+Before launch verify Search Console and Bing ownership and submit sitemap. Configure analytics only after reviewing data flows, consent requirements and privacy notice. Track indexed pages, organic impressions/clicks, sessions, engagement, returning readers and later page RPM. No fabricated ads.txt IDs or tracking identifiers.
+For social distribution use RSS as a source of published article URLs. Initially manually review captions and rights-cleared visuals; publish one short daily when quality permits. Automate only after account authorization, API access, duplicate prevention by canonical URL and error logging. Never auto-post drafts or unverified announcements.

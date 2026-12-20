@@ -1,0 +1,5 @@
+# Editorial workflow
+Use frontend/content/articles/<slug>.md. Copy example-draft.md; set a unique matching slug, title, summary, author, category (news/guides/reviews/culture), ISO date, spoiler flag and sources. JSON front matter is delimited by --- lines. Body supports plain paragraphs and standalone ## headings separated by blank lines, not general Markdown or MDX.
+Keep status draft until factual, editorial and rights review. Verify primary sources, dates, regions and official availability. Never copy synopses or link to piracy. Use only rights-cleared images under frontend/public/images/articles with alt text and rights attribution. Check image dimensions and existence.
+Change status to published only after review; commit and rebuild. Future-dated articles require a rebuild on or after their UTC publication date. Check article, category, homepage, canonical, sitemap, RSS and structured data. Submit discovery URLs via search consoles once verified. Do not guarantee indexing.
+Corrections: update content and updatedAt, disclose material corrections. Disclose sponsorship and distinguish opinion from verified news. AI assistance requires human review.
