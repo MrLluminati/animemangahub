@@ -9,12 +9,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props) {
   const article = getArticle(params.slug);
   if (!article) return { robots: { index: false, follow: false } };
-  return { title: article.title + ' | AniManga Wire', description: article.summary };
+  return { title: article.title + ' | AniManga Wire', description: article.summary, alternates: { canonical: "/articles/" + article.slug }, openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: article.publishedAt, modifiedTime: article.updatedAt, authors: [article.author] } };
 }
 export default function ArticlePage({ params }: Props) {
   const article = getArticle(params.slug);
   if (!article) notFound();
-  return <main className="mx-auto max-w-3xl px-4 py-10">
+  return <div className="mx-auto max-w-3xl px-4 py-10">
     <article>
       <header>
         <p>{article.category}</p>
@@ -30,5 +30,5 @@ export default function ArticlePage({ params }: Props) {
       </section>)}
       {article.sources.length > 0 && <section className="mt-8"><h2 className="text-xl font-semibold">Sources</h2><ul>{article.sources.filter(s => /^https:\/\//i.test(s.url)).map((source, i) => <li key={i}><a className="underline" href={source.url} rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>}
     </article>
-  </main>;
+  </div>;
 }
