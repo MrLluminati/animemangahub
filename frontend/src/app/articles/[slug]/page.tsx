@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getArticle, getPublishedArticles } from '../../../lib/editorial';
 
@@ -24,6 +25,7 @@ export default function ArticlePage({ params }: Props) {
         {article.updatedAt && <p className="text-sm">Updated <time dateTime={article.updatedAt}>{article.updatedAt}</time></p>}
         {article.spoiler && <p className="mt-4 font-semibold">Spoiler warning</p>}
       </header>
+      {article.image && <figure className="mt-6"><Image src={article.image.src} alt={article.image.alt} width={1200} height={675} className="h-auto w-full object-contain" /><figcaption className="text-sm">{article.image.rights}</figcaption></figure>}
       {article.sections.map((section, i) => <section key={i} className="mt-6">
         {section.heading && <h2 className="text-xl font-semibold">{section.heading}</h2>}
         {section.paragraphs.map((paragraph, j) => <p key={j} className="mt-3 leading-relaxed">{paragraph}</p>)}
