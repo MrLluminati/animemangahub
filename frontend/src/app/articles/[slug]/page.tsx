@@ -1,0 +1,34 @@
+import { notFound } from 'next/navigation';
+import { getArticle, getPublishedArticles } from '../../../lib/editorial';
+
+type Props = { params: { slug: string } };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return getPublishedArticles().map(a => ({ slug: a.slug }));
+}
+export function generateMetadata({ params }: Props) {
+  const article = getArticle(params.slug);
+  if (!article) return { robots: { index: false, follow: false } };
+  return { title: article.title + ' | AniManga Wire', description: article.summary };
+}
+export default function ArticlePage({ params }: Props) {
+  const article = getArticle(params.slug);
+  if (!article) notFound();
+  return <main className="mx-auto max-w-3xl px-4 py-10">
+    <article>
+      <header>
+        <p>{article.category}</p>
+        <h1 className="text-3xl font-bold">{article.title}</h1>
+        <p className="mt-3">{article.summary}</p>
+        <p className="mt-3 text-sm">By {article.author} · <time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
+        {article.updatedAt && <p className="text-sm">Updated <time dateTime={article.updatedAt}>{article.updatedAt}</time></p>}
+        {article.spoiler && <p className="mt-4 font-semibold">Spoiler warning</p>}
+      </header>
+      {article.sections.map((section, i) => <section key={i} className="mt-6">
+        {section.heading && <h2 className="text-xl font-semibold">{section.heading}</h2>}
+        {section.paragraphs.map((paragraph, j) => <p key={j} className="mt-3 leading-relaxed">{paragraph}</p>)}
+      </section>)}
+      {article.sources.length > 0 && <section className="mt-8"><h2 className="text-xl font-semibold">Sources</h2><ul>{article.sources.filter(s => /^https:\/\//i.test(s.url)).map((source, i) => <li key={i}><a className="underline" href={source.url} rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>}
+    </article>
+  </main>;
+}
