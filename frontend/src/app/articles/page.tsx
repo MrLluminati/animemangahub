@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { getPublishedArticles } from '../../lib/editorial';
 
-export const metadata = { title: 'Articles | AniManga Wire', description: 'Anime and manga news, guides and editorial coverage.', robots: { index: getPublishedArticles().length > 0, follow: true } };
+export const metadata = { title: 'Articles | AniManga Wire', alternates: { canonical: '/articles' }, description: 'Anime and manga news, guides and editorial coverage.', robots: { index: getPublishedArticles().length > 0, follow: true } };
 
 export default function ArticlesPage() {
   const articles = getPublishedArticles();
-  return <main className="mx-auto max-w-5xl px-4 py-10">
+  return <div className="mx-auto max-w-5xl px-4 py-10">
     <h1 className="text-3xl font-bold">Articles</h1>
     {articles.length === 0 ? <p className="mt-4">Editorial coverage is coming soon.</p> :
       <div className="mt-6 space-y-6">{articles.map(article =>
@@ -15,5 +15,5 @@ export default function ArticlesPage() {
           <p>{article.summary}</p>
         </article>
       )}</div>}
-  </main>;
+  </div>;
 }
