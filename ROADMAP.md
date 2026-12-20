@@ -1,3 +1,42 @@
+# Revenue-first execution plan — approved 2026-12-20
+
+This section supersedes the sequencing and active priorities in the historical roadmap below. Preserve the existing catalog and strict non-explicit, anti-piracy policy. Launch an English-language editorial publication with integrated catalog discovery. Direct Git-based publishing precedes any Editor Studio, accounts, community or premium subscription development.
+
+| ID | Deliverable | Status |
+|---|---|---|
+| AMW-001 | Release verification and roadmap synchronization | In progress; beta.16 tag unresolved |
+| AMW-002 | Direct Markdown/MDX article publishing, validated metadata, safe rendering | Next |
+| AMW-003 | Editorial homepage, article and category layouts | Planned |
+| AMW-004 | Canonicals, sitemap, RSS, structured data, crawler controls, IndexNow | Planned |
+| AMW-005 | Publisher, privacy, editorial, copyright and content safety policies | Planned |
+| AMW-006 | Commercial-use-compatible hosting, HTTPS, domain and production secrets | Planned |
+| AMW-007 | Analytics, consent, Google Search Console and Bing Webmaster Tools | Planned |
+| AMW-008 | Original editorial content population and social distribution | Planned |
+| AMW-009 | AdSense readiness audit and application | Planned |
+| AMW-010 | Social distribution automation | Deferred until publishing works |
+| AMW-011 | Advertising performance optimization | After approval |
+| AMW-012 | Catalog expansion and retention features | After launch |
+
+## Launch gates
+
+- Preserve existing catalog routes; editorial pages must render independently of Jikan/backend availability.
+- Evaluate hosting compatibility and cost before provisioning; do not use non-commercial hosting for advertising.
+- Validate rights to third-party metadata and artwork before commercial use. Exclude unsafe, thin and unverified catalog pages from advertising and indexing as appropriate.
+- Publish original, sourced articles with author, publication/update dates, canonical URL, category, summary, image rights and spoiler metadata.
+- Start with a proposed three articles and one original short-form video per day, subject to quality and capacity. Target 25–35 substantive articles before an AdSense readiness review; this is an internal benchmark, not a Google requirement.
+- Use sitemaps for discovery; manual indexing requests are limited and do not guarantee indexing. Configure search/retrieval crawler access separately from training preferences.
+- Target launch by late December 2026 and AdSense application in early January 2027 if ready; approval and revenue are not guaranteed.
+- Track organic clicks, indexed pages, page views, engagement, ad revenue and operating costs. Reinvest only after actual revenue supports expansion.
+- No paid hosting commitments, production secrets, ad activation or public launch without verified configuration and owner authorization.
+
+## Release note
+
+Main was verified at e631d7121fdcbbc7d6ba1924f18372d28795506d (PR #40). The beta.16 commit lookup returned HTTP 422 on 2026-12-20; verify the tag independently and create it at the documented release commit if absent. Do not move existing tags or touch the owner's dirty local worktree.
+
+---
+
+# Historical feature backlog (retained for reference)
+
 # ROADMAP.md — Feature Backlog
 
 All planned features, prioritized by phase. Items move to `PROGRESS.md` when actively being built.
