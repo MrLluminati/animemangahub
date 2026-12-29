@@ -37,7 +37,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AniManga Wire — Anime News, Manga Updates & Release Dates",
     description: brand.description,
-    url: brand.websiteUrl,
     siteName: brand.brandName,
     images: [
       {

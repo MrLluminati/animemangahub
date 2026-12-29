@@ -6,6 +6,26 @@ This file is the operational handoff for the next AniManga Wire development sess
 
 ---
 
+## 2026-12-29 — AMW-TV-02.5 cumulative isolated candidate
+
+TV-02.4 accepted; TV-02.5 locally validated, including clean installs, 202/202 final assertions, real Chromium interaction, corrected mobile hero clipping and four zero-finding audits. No lockfile/schema/content/workflow changes. ESLint 10 probe lint passes with incompatible nested peers; retain assessed pin provisionally pending explicit tooling decision. PR #42 remains draft at original revision; baseline CI #103 is not candidate CI. Await explicit owner approval for controlled application to draft PR and candidate CI, no merge/deploy. See `docs/AMW-TV-02.5.md`.
+
+## 2026-12-29 — AMW-TV-02.4 cumulative isolated candidate
+
+Owner accepted TV-02.3; TV-02.4 candidate validated 198/198. Require valid sources before publication, keep all nine drafts unmodified, catalog/search noindex pending rights and safety review, detailed cache stats and mutation development-only, production cache event keys omitted. Target-host retention/legal/browser/CI/merge/release holds remain. Next TV-02.5; see `docs/AMW-TV-02.4.md`.
+
+## 2026-12-29 — AMW-TV-02.3 cumulative isolated candidate
+
+Migration diagnosis and disposable database validation passed with dedicated clean migration environment; inherited RUST_LOG=warn reproduced engine failure. 39/39 corrected migration, 8/8 path/debug, 6/6 expected logging and 46/46 actual migrated-DB API checks passed. Retain Prisma 5.21.1 provisionally; target-host preflight and separate approval still required. Preserve prior evidence and all holds. See `docs/AMW-TV-02.3.md`. Next AMW-TV-02.4.
+
+## 2026-12-29 — AMW-TV-02.2 cumulative isolated candidate
+
+Exact PR #42 baseline remains unchanged. Backend dependency remediation and production startup corrected in cumulative patch; normal npm start and 46/46 synthetic API checks passed. Temporary SQL-created fixture deliberately did not establish Prisma migration success. Next AMW-TV-02.3. Preserve TV-02.1 browser/tooling holds, public cache diagnostic review, editorial/SEO and CI/release gates. See `docs/AMW-TV-02.2.md`.
+
+## 2026-12-29 isolated candidate handoff
+
+PR #42 remains open/draft at `908470b47311ef20b2e8a05a0fec0a237b6f62cd`; the AMW-TV-02.1 patch is not committed or deployed. Apply only against the exact authenticated baseline after owner authorization. Browser QA, ESLint support review, backend remediation, Prisma migration and consolidated acceptance are open. Synthetic test content is excluded. See `docs/AMW-TV-02.1.md`.
+
 ## Current Repository State
 
 - Product: AniManga Wire.

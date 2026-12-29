@@ -4,6 +4,26 @@ A running log of what's been completed, decisions made, and what comes next. Upd
 
 ---
 
+## 2026-12-29 — AMW-TV-02.5 candidate (isolated, not merged)
+
+Owner accepted TV-02.4. Verified all four accepted archives, authenticated PR42 baseline CI #103, passed normal clean CI-equivalent install/build/lint/type checks and four zero-finding audits. Actual Chromium inspection found mobile hero clipping; narrowly corrected and revalidated. Final fresh 202/202 assertions passed. ESLint 10 peer compatibility remains unresolved. All five technical remediation checkpoints executed; owner acceptance, exact candidate remote CI and launch gates still required. See `docs/AMW-TV-02.5.md`.
+
+## 2026-12-29 — AMW-TV-02.4 candidate (isolated, not merged)
+
+Owner accepted TV-02.3. Publication source/image checks, homepage/article canonical controls, provisional catalog/search noindex, development-only detailed cache diagnostics and cache-log minimization implemented; 198/198 final assertions and builds passed. Nine drafts remain unchanged. Browser, legal/privacy and all release gates remain held. Next AMW-TV-02.5 consolidated technical acceptance. See `docs/AMW-TV-02.4.md`.
+
+## 2026-12-29 — AMW-TV-02.3 candidate (isolated, not merged)
+
+Reproduced migration failure with RUST_LOG=warn; unsetting the variable in the dedicated migration subprocess resolved it. 39/39 migration checks, 8/8 path/debug cases, 6/6 expected logging controls and 46/46 API checks on a genuinely migrated disposable DB passed. Keep Prisma 5.21.1 provisionally. No persistent data or migration/schema changes. Target-host migration remains held; next AMW-TV-02.4 source/canonical/privacy review. See `docs/AMW-TV-02.3.md`.
+
+## 2026-12-29 — AMW-TV-02.2 candidate (isolated, not merged)
+
+Express 4.22.3 and audited lockfile implemented; fixed package main/start, normal compiled startup passed. Both dependency audits zero findings; 46/46 synthetic API checks passed on a disposable SQL-initialized fixture. Next: AMW-TV-02.3 actual Prisma migration and database validation, then editorial/SEO and consolidated acceptance. Public cache diagnostics require privacy review before launch. See `docs/AMW-TV-02.2.md`.
+
+## 2026-12-29 — AMW-TV-02.1 candidate (isolated, not merged)
+
+Frontend runtime modernisation implemented in a scratch copy of PR #42; Node 24.24.0, Next 16.5.3 and React 19.3.1. Build, lint, type and dependency audits passed; 43 HTTP, 2 outage and 8 isolated publication tests passed. Browser QA and final acceptance remain held. Next: AMW-TV-02.2 backend security/startup, then database and editorial/SEO controls. See `docs/AMW-TV-02.1.md`.
+
 ## Current Status
 
 **Active Phase:** Phase 1 — MVP Catalog and UI/Product Polish  

@@ -56,10 +56,12 @@ export function SearchBox({ defaultValue = "", compact = false }: SearchBoxProps
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Browser-only overlay geometry must wait for hydration.
     setMounted(true);
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Synchronize the shared input with route-driven search defaults.
     setQuery(defaultValue);
     setSuggestions([]);
     setIsOpen(false);
@@ -71,6 +73,7 @@ export function SearchBox({ defaultValue = "", compact = false }: SearchBoxProps
     latestQueryRef.current = trimmedQuery;
 
     if (!hasFocus || trimmedQuery.length < 2) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset the request state when focus or minimum-query eligibility changes.
       setSuggestions([]);
       setIsOpen(false);
       setIsLoadingSuggestions(false);
@@ -148,6 +151,7 @@ export function SearchBox({ defaultValue = "", compact = false }: SearchBoxProps
     }
 
     if (!mounted || !hasFocus || (!isOpen && !isLoadingSuggestions)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Drop geometry when the browser overlay is no longer eligible.
       setOverlayRect(null);
       return;
     }

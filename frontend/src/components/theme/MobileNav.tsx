@@ -15,6 +15,7 @@ export function MobileNav() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- document.body portal is enabled only after hydration.
     setMounted(true);
   }, []);
 

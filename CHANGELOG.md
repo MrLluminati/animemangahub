@@ -25,6 +25,73 @@ Format:
 
 ---
 
+## [2026-12-29] — AMW-TV-02.5 consolidated isolated technical acceptance
+**Agent/Author:** ChatGPT
+**Phase:** Revenue-first technical validation
+**Commit:** Uncommitted cumulative candidate; base PR #42 `908470b47311ef20b2e8a05a0fec0a237b6f62cd`
+
+### Changed
+- Correct actual mobile homepage hero clipping using responsive padding and a shrinkable grid/content track. Preserve previous accepted source and evidence except the targeted layout correction.
+
+### Validation
+- Normal clean CI-equivalent installs/builds/type-checks and lint passed; four fresh dependency audits returned zero findings. Final 202/202 grouped assertions passed, including 35 actual Chromium interaction checks and eight post-fix element-boundary checks; initial geometry failures retained.
+- ESLint 10 probe passed lint but nested peer conflicts remain; accepted lockfiles unchanged. Candidate CI, owner acceptance, runtime/hosting/database, legal/commercial and all merge/release/deployment gates remain open. See `docs/AMW-TV-02.5.md`.
+
+## [2026-12-29] — AMW-TV-02.4 isolated editorial, SEO and privacy candidate
+**Agent/Author:** ChatGPT
+**Phase:** Revenue-first technical validation
+**Commit:** Uncommitted cumulative candidate; base PR #42 `908470b47311ef20b2e8a05a0fec0a237b6f62cd`
+
+### Changed
+- Require valid labelled HTTPS sources for publication and verify declared local image existence/metadata. Preserve all nine drafts without publication.
+- Add homepage/article canonical alignment and precautionary noindex controls for unreviewed catalog and search; preserve catalog functionality.
+- Limit detailed cache diagnostics and clearing to explicit development; omit raw cache keys from production cache events. Clarify search-cache privacy notice.
+
+### Validation
+- 198/198 final assertions across editorial, API, environment modes, frontend regression, production HTTP, published fixture and outage/image checks; builds and lint passed. Earlier false negatives and environment failures retained. See `docs/AMW-TV-02.4.md`; all release gates preserved.
+
+## [2026-12-29] — AMW-TV-02.3 isolated Prisma validation
+**Agent/Author:** ChatGPT
+**Phase:** Revenue-first technical validation
+**Commit:** Uncommitted cumulative candidate; base PR #42 `908470b47311ef20b2e8a05a0fec0a237b6f62cd`
+
+### Validation
+- Reproduced logging-environment migration failure; clean subprocess and debug controls pass. Retain Prisma 5.21.1 provisionally; no schema, dependency, or application changes.
+- Corrected 39/39 migration checks, 8/8 path/debug controls, 6/6 expected logging outcomes and 46/46 API checks on an actual Prisma-migrated disposable database. Historical failures retained.
+- Added migration evidence and gated target-host procedure in `docs/AMW-TV-02.3.md`; preserve all release gates.
+
+## [2026-12-29] — AMW-TV-02.2 isolated backend security and startup candidate
+**Agent/Author:** ChatGPT
+**Phase:** Revenue-first technical validation
+**Commit:** Uncommitted cumulative candidate; base PR #42 `908470b47311ef20b2e8a05a0fec0a237b6f62cd`
+
+### Changed
+- Use the assessed Express 4.22.3, Node 24 types and audited backend lockfile; preserve Prisma schema, migration SQL and application source.
+- Align package main/start with compiled `dist/src/index.js`.
+
+### Validation
+- Clean npm ci, explicit Prisma generation, type-check, build and normal npm start passed; production and full dependency audits returned zero findings; 46/46 synthetic API checks passed with a disposable SQLite fixture. Actual Prisma migration validation remains open.
+- Production cache clear routes rejected mutation. Review public cache diagnostics that expose recent keys before launch; no API contract changes in this checkpoint.
+- Existing frontend evidence and browser/merge/deployment holds retained. See `docs/AMW-TV-02.2.md`.
+
+---
+
+## [2026-12-29] — AMW-TV-02.1 isolated frontend modernisation candidate
+**Agent/Author:** ChatGPT
+**Phase:** Revenue-first technical validation
+**Commit:** Uncommitted isolated candidate; base PR #42 `908470b47311ef20b2e8a05a0fec0a237b6f62cd`
+
+### Changed
+- Pin Node.js 24.24.0 in `.nvmrc` and CI; upgrade frontend to Next.js 16.5.3, React 19.3.1, assessed lint tooling and audited lockfile.
+- Migrate seven asynchronous route inputs and metadata callbacks; use ESLint flat config and generated route types. Preserve the existing UI and narrow pre-existing effect-rule exceptions to six documented lines.
+
+### Validation
+- Isolated npm ci (`--ignore-scripts`), lint, generated types, production build, full and production npm audits (zero findings), 43 HTTP checks, two outage requests and eight isolated published-fixture checks passed.
+- Browser QA blocked: Chromium executable absent and Playwright download unavailable. ESLint 9 version is deprecated; reassess before launch. No fixtures or generated build output are part of the candidate source patch.
+- No commits, pushes, merge, tag, release, deployment or publication. Backend security and database gates remain open. See `docs/AMW-TV-02.1.md`.
+
+---
+
 ## [2026-07-18] - Synchronize AniManga Wire project state
 **Agent/Author:** Codex GPT-5
 **Phase:** Project Operations / Documentation

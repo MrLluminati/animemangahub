@@ -3,18 +3,18 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getArticle, getPublishedArticles } from '../../../lib/editorial';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return getPublishedArticles().map(a => ({ slug: a.slug }));
 }
-export function generateMetadata({ params }: Props) {
-  const article = getArticle(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const article = getArticle((await params).slug);
   if (!article) return { robots: { index: false, follow: false } };
-  return { title: article.title + ' | AniManga Wire', description: article.summary, alternates: { canonical: "/articles/" + article.slug }, openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: article.publishedAt, modifiedTime: article.updatedAt, authors: [article.author] } };
+  return { title: article.title + ' | AniManga Wire', description: article.summary, alternates: { canonical: "/articles/" + article.slug }, openGraph: { type: "article", url: "/articles/" + article.slug, title: article.title, description: article.summary, publishedTime: article.publishedAt, modifiedTime: article.updatedAt, authors: [article.author], ...(article.image ? { images: [article.image.src] } : {}) }, twitter: { card: "summary_large_image", title: article.title, description: article.summary, images: [article.image?.src || brand.banner.youtubePreview] } };
 }
-export default function ArticlePage({ params }: Props) {
-  const article = getArticle(params.slug);
+export default async function ArticlePage({ params }: Props) {
+  const article = getArticle((await params).slug);
   if (!article) notFound();
   return <div className="mx-auto max-w-3xl px-4 py-10">
     <article>

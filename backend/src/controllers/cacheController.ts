@@ -12,6 +12,11 @@ export async function getCacheHealthController(_req: Request, res: Response) {
 }
 
 export async function getCacheStatsController(_req: Request, res: Response) {
+  res.set("Cache-Control", "no-store");
+  if (process.env.NODE_ENV !== "development") {
+    res.status(403).json({ message: "Detailed cache statistics are available only in development" });
+    return;
+  }
   try {
     const stats = await getCacheStats();
     res.json(stats);
@@ -22,8 +27,8 @@ export async function getCacheStatsController(_req: Request, res: Response) {
 }
 
 export async function clearCacheController(req: Request, res: Response) {
-  if (process.env.NODE_ENV === "production") {
-    res.status(403).json({ message: "Cache clearing is disabled in production" });
+  if (process.env.NODE_ENV !== "development") {
+    res.status(403).json({ message: "Cache clearing is available only in development" });
     return;
   }
 

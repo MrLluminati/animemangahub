@@ -10,6 +10,11 @@ import { TitleCard } from "@/components/ui/TitleCard";
 import { brand } from "@/config/brand";
 import { getTopManga, getTrendingAnime } from "@/lib/api";
 
+export const metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: brand.websiteUrl, title: 'AniManga Wire — Anime News, Manga Updates & Release Dates', description: brand.description, siteName: brand.brandName, type: 'website' as const, images: [brand.banner.youtubePreview] }
+};
+
 export default async function HomePage() {
   const articles = getPublishedArticles().slice(0, 6);
   const [anime, manga] = await Promise.all([
@@ -19,9 +24,9 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-12">
-      <SurfaceCard elevated className="p-8 md:p-12">
-        <div className="grid gap-8 lg:grid-cols-[1fr,320px] lg:items-center">
-          <div className="space-y-6">
+      <SurfaceCard elevated className="p-5 sm:p-8 md:p-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr),320px] lg:items-center">
+          <div className="min-w-0 space-y-6">
             <ThemeBadge>{brand.brandName}</ThemeBadge>
             <h1 className="anipulse-heading max-w-4xl text-4xl md:text-6xl">
               The discovery hub for anime and manga fans.

@@ -63,6 +63,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser storage and synchronize the theme after hydration.
     setMode(getPreferredMode());
   }, [setMode]);
 
