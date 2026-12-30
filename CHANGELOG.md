@@ -25,6 +25,19 @@ Format:
 
 ---
 
+## [2026-12-30] — AMW-RR-01 documentation and release reconciliation
+**Agent/Author:** ChatGPT
+**Phase:** Revenue-first release readiness
+**Commit:** docs: reconcile AMW-TV-02 closure and revenue readiness
+
+### Changed
+- Record owner-approved AMW-TV-02 closure, PR #42 exact integration and CI #105 evidence; reconcile active status, version history, actual stack, release gates and revenue-first sequencing.
+- Record read-only domain and commercial-hosting feasibility in AMW-RR-02.1; no runtime, dependency, workflow, article, DNS, tag, release, hosting or deployment changes.
+- Preserve historical records and ESLint lifecycle/nested-peer observation.
+
+### Notes
+- Documentation-only draft PR; main remains the accepted application baseline until separate authorized merge. No public launch, publication, indexing, analytics or ad activation authorized.
+
 ## [2026-12-29] — AMW-TV-02.5 consolidated isolated technical acceptance
 **Agent/Author:** ChatGPT
 **Phase:** Revenue-first technical validation

@@ -6,6 +6,10 @@ This project is developed in small, reviewable phases. Each working milestone sh
 
 ---
 
+## 2026-12-30 release reconciliation
+
+Beta.15 annotated object `ad9630cb8d578512d2ee1d33e9855d74dced9054` resolves to commit `5b0c52b5ac2284348c684360cff8a4d10e705488`. Exact beta.16 ref returns 404; PR #40 final historical release-status merge `e631d7121fdcbbc7d6ba1924f18372d28795506d` is the intended historical target, not the accepted AMW-TV-02 main `02ba8669294a8604772c4bf3f5135bcf5ea7b255`. The commands in historical notes that refer to "updated main" apply only to that historical checkpoint: do not execute against today's main. Tagging the historical commit and selecting a separate new release version require distinct owner approvals. No release or existing tag movement authorized. See AMW-RR-01.
+
 ## Release Milestones
 
 | Tag | Meaning |

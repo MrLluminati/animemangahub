@@ -1,4 +1,6 @@
 # Monetization readiness
+Accepted technical baseline `02ba8669294a8604772c4bf3f5135bcf5ea7b255`; AMW-TV-02 closed, CI #105 passed. The checklist below is for target-host/public-site acceptance, not a claim that prior isolated checks failed. Eight substantive drafts (all unsourced, 163–252 words) plus example template, zero published. Internal target 25–35 substantive reviewed articles; no publishing, indexing, analytics, AdSense application or ad code authorization. Initial ads limited to rights-cleared original editorial pages, no ads on catalog, search, empty, error or unreviewed pages. Whole-site publisher-policy review remains required. See AMW-RR-01 and AMW-RR-02.1.
+
 - [ ] Confirm domain ownership, DNS, HTTPS and commercial-use hosting.
 - [ ] Validate build, lint, type-check, mobile and desktop, error routes and catalog outage behavior.
 - [ ] Verify publisher identity and contact mailbox.

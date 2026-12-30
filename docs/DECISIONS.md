@@ -1,10 +1,20 @@
 # DECISIONS.md - Durable Project Decisions
 
-Last updated: 2026-07-18
+Last updated: 2026-12-30
 
 This file records decisions future agents should preserve unless the project owner explicitly changes direction.
 
 ---
+
+## 2026-12-30 — Accepted main baseline and active revenue-first track
+
+- AMW-TV-02 closed at 100% by owner approval after controlled PR #42 merge and CI #105 success. Accepted application baseline: `02ba8669294a8604772c4bf3f5135bcf5ea7b255`. Exact validated candidate `fa2f390e27021af84ec09c1025a4a7946a5ad9ca`; pre-merge CI #104 passed. The merged Git tree equals the candidate tree `497daa2a6decef9f202019bef715d0d6c60ee5b6`.
+- Main protection active; required GitHub Actions `Lint & Type Check`, up-to-date branch, PR and conversation resolution; no bypass, force pushes/deletions, auto-merge disabled. Zero mandatory external approvals for sole maintainer; separate owner merge authorization remains necessary. Both deployment jobs skipped.
+- Accepted isolated evidence: 202/202 final regression assertions; four zero-finding audits; preserved earlier migration, publication and outage evidence. Temporary ESLint 9.39.5 lifecycle exception and incompatible ESLint 10 nested peers remain technical debt, not resolved.
+- Stable historical tag beta.15 points to `5b0c52b5ac2284348c684360cff8a4d10e705488`. Beta.16 reference absent (404); historical intended target is PR #40 merge `e631d7121fdcbbc7d6ba1924f18372d28795506d`, not current main. No tag/release created; additional release version and historical-tag decision require owner authorization.
+- Owner approved consolidated release-readiness assessment and revenue-first roadmap. RR-01 documentation reconciliation and RR-02.1 read-only feasibility are authorized; no approval for new application changes, hosting expenditure, DNS changes, deployment, database migration, content publication, indexing, analytics or advertising.
+- Current priorities: commercial hosting/domain and legal/privacy/rights clearance; editorial production (eight substantive unsourced drafts plus example, zero published; 25–35 original approved articles internal target); controlled launch; AdSense readiness/application after approval. See `docs/AMW-RR-01.md` and `docs/AMW-RR-02.1.md`.
+- Historical entries below remain evidence of their original checkpoints, not current status.
 
 ## 2026-12-29 — TV-02.4 provisional candidate controls (owner acceptance pending)
 
