@@ -12,9 +12,9 @@ Users can search titles, see where to watch/read them legally, rate and review, 
 
 **Current stable beta:** `v0.1.0-beta.15`
 
-**Current phase:** Phase 1 — MVP Catalog and Legal Discovery
+**Current phase:** Revenue-first release readiness (AMW-TV-02 closed; AMW-RR active)
 
-**Current active website work:** Phase 1 development is fully resumed; the next planned website milestone is `v0.1.0-beta.16`.
+**Current active website work:** Accepted main application baseline `02ba8669294a8604772c4bf3f5135bcf5ea7b255` (PR #42, CI #105). Follow the 2026-12-30 active plan in ROADMAP.md; historical beta.16 tag remains uncreated and separate from the new release candidate.
 
 **Parallel local workstream:** Shorts/Reels production continues in `shorts/`, but the production workspace is local-only and excluded from GitHub.
 
@@ -26,14 +26,14 @@ Users can search titles, see where to watch/read them legally, rate and review, 
 
 | Layer | Tech | Notes |
 |---|---|---|
-| Frontend | Next.js 14, TypeScript, Tailwind CSS | App Router only — no Pages Router |
-| Backend | Node.js, Express, TypeScript | REST API on port 4000 |
-| Database | PostgreSQL | Migrations in `/database/migrations/` |
+| Frontend | Next.js 16.5.3, React 19.3.1, TypeScript, Tailwind CSS | App Router only — no Pages Router |
+| Backend | Node.js 24.24.0, Express 4.22.3, TypeScript | REST API on port 4000 |
+| Database | SQLite (current); PostgreSQL (future target) | Prisma migrations in `backend/prisma/migrations/` |
 | ORM | Prisma | Schema at `/backend/prisma/schema.prisma` |
-| Auth | NextAuth.js | Google + Discord providers |
-| Payments | Stripe | Subscription billing only |
+| Auth | NextAuth.js (planned) | Google + Discord providers |
+| Payments | Stripe (planned) | Subscription billing only |
 | Search | Meilisearch (Phase 4) | Full-text title search |
-| Deployment | Vercel (FE) + Railway (BE + DB) | |
+| Deployment | Not selected; commercial hosting assessment | Both deploy jobs disabled |
 
 ---
 
@@ -75,7 +75,7 @@ Durable workstream and release rules:
 - The only Shorts-path candidate for versioning is the approved reusable main frame at `shorts/assets/frames/amw-shorts-unified-frame-v1.png`.
 - Canonical AniManga Wire branding assets outside `shorts/` remain separate versioning candidates after asset QA.
 - Website development is fully resumed and should continue through reviewable branches with the normal validation workflow.
-- `v0.1.0-beta.16` remains untagged pending backend-running detail-page smoke testing, final dark/light/mobile/search/image/link validation, clean-repository verification, and corrected branding transparency.
+- `v0.1.0-beta.16` remains untagged; historical intended release-status merge is PR #40 `e631d7121fdcbbc7d6ba1924f18372d28795506d`. Separate tag authorization; preserve all existing tags. Do not tag current main as beta.16. See docs/AMW-RR-01.md for accepted baseline, evidence and held launch gates.
 
 ---
 

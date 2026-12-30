@@ -1,6 +1,6 @@
 # SETUP_NOTES.md - Local Setup Notes
 
-Last updated: 2026-07-18
+Last updated: 2026-12-30
 
 This file keeps setup context concise for humans and AI agents.
 
@@ -17,7 +17,7 @@ This file keeps setup context concise for humans and AI agents.
 
 ## Website Requirements
 
-- Node.js 20+.
+- Node.js 24.24.0 pinned in .nvmrc; validated npm 11.21.3. Use npm ci, not an unreviewed lockfile rewrite.
 - npm.
 - PowerShell 7 for project workflow scripts.
 - Backend dev server: `cd backend && npm run dev`.
@@ -33,7 +33,8 @@ Frontend production builds can complete successfully while logging non-fatal `EC
 
 ## Database Notes
 
-- Production target: PostgreSQL.
+- Current schema and committed migration use SQLite; PostgreSQL remains a possible future target, not a drop-in URL substitution.
+- Keep Prisma 5.21.1 provisionally; dedicated migration process must control inherited RUST_LOG (warn reproduced failure). For disposable production-style rehearsal use prisma migrate deploy with explicitly verified database path, never migrate dev/reset against real data.
 - Local cache/development currently uses Prisma with SQLite files under `backend/prisma/`.
 - SQLite database files are ignored by Git.
 - Run Prisma commands from `backend/` unless a script says otherwise.

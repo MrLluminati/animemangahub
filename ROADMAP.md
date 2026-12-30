@@ -1,3 +1,25 @@
+# Revenue-first execution plan — approved 2026-12-30
+
+This active plan supersedes earlier sequencing below; all historical records remain evidence. Baseline `02ba8669294a8604772c4bf3f5135bcf5ea7b255`; AMW-TV-02 closed at 100% following PR #42 and CI #105. Strict non-explicit, anti-piracy policy applies. Direct Markdown publishing precedes Editor Studio, accounts, community, subscriptions and catalog expansion.
+
+| Checkpoint | Scope and proposed target | Status |
+|---|---|---|
+| AMW-RR-01 | Documentation and historical release reconciliation, Dec 30–Jan 1 | Documentation candidate, separate review/merge held |
+| AMW-RR-02.1 | Read-only hosting and domain feasibility | Assessed; purchase/provisioning/DNS held |
+| AMW-RR-02.2+ | Commercial hosting selection, exact-runtime rehearsal, persistent DB/restore, policy/rights/retention clearance, Dec 30–Jan 3 | Pending separate authorization |
+| AMW-RR-03 | Editorial production in parallel, Dec 30–Jan 10 | Eight unsourced substantive drafts; example not counted; zero published |
+| AMW-RR-04 | Controlled launch, Jan 3–7 subject to clearance | Held |
+| AMW-RR-05 | AdSense readiness review/application, Jan 8–12 if eligible | Held |
+| AMW-RR-06 | Revenue activation after external approval | Held |
+
+Targets are conditional, not deadlines guaranteed by providers. Preserve legacy AMW-001–012 identifiers and prior roadmap below. AMW-002 publishing engine implemented; AMW-003 editorial layouts and homepage partial; AMW-004 sitemap/RSS/canonicals/robots implemented, live verification and indexing held; AMW-005 provisional policies exist, final review pending; AMW-006–009 require the readiness steps above; AMW-010–012 deferred. Proposed initial editorial target 30 (12 evergreen, 6 legal-access, 6 verified news, 6 original reviews/culture); 25–35 is internal readiness target, not AdSense requirement. Three reviewed articles and one rights-cleared short daily only if quality/capacity permits.
+
+Historical beta.16 tag remains absent; intended target PR #40 merge `e631d7121fdcbbc7d6ba1924f18372d28795506d`, separate from current accepted application baseline. Do not create/move tags or assign a new release version without separate approval. All merge, tagging, expenditure, release, hosting/DNS, database migration, deployment, publication, indexing, analytics and monetisation gates preserved. See `docs/AMW-RR-01.md` and `docs/AMW-RR-02.1.md`.
+
+---
+
+## Historical revenue-first plan (2026-12-20; retained)
+
 # Revenue-first execution plan — approved 2026-12-20
 
 This section supersedes the sequencing and active priorities in the historical roadmap below. Preserve the existing catalog and strict non-explicit, anti-piracy policy. Launch an English-language editorial publication with integrated catalog discovery. Direct Git-based publishing precedes any Editor Studio, accounts, community or premium subscription development.

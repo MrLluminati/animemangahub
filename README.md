@@ -25,6 +25,10 @@ The project owner is based in India, so Indian legal and cyber-law risk must be 
 
 Current stable website beta: `v0.1.0-beta.15`
 
+Accepted application baseline: `02ba8669294a8604772c4bf3f5135bcf5ea7b255` (PR #42 / successful CI #105); AMW-TV-02 closed, release-readiness phase active. Actual current stack: Node 24.24.0, Next 16.5.3, React 19.3.1, Express 4.22.3, Prisma 5.21.1/SQLite. ESLint 9.39.5 unsupported lifecycle observation temporarily accepted; further upgrade held. Beta.16 is an uncreated historical tag, not the current application version. Editorial engine exists; zero published articles. No production deployment authorized. Refer to ROADMAP.md and docs/AMW-RR-01.md for current status.
+
+## Historical beta.15 and beta.16 context (retained)
+
 Completed through `v0.1.0-beta.15`:
 
 - Working Next.js frontend and Express backend
@@ -62,14 +66,14 @@ See `docs/project-summary.md`, `PROGRESS.md`, `ROADMAP.md`, `docs/ranked-search-
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 14 (App Router) + TypeScript |
+| Frontend | Next.js 16.5.3 (App Router) + React 19.3.1 + TypeScript |
 | Styling | Tailwind CSS |
 | Backend | Node.js + Express |
-| Database | PostgreSQL |
-| Auth | NextAuth.js (Google + Discord) |
-| Payments | Stripe |
-| Deployment | Vercel (frontend) + Railway (backend + DB) |
-| CDN / DNS | Cloudflare |
+| Database | Prisma 5.21.1 + SQLite (PostgreSQL planned) |
+| Auth | NextAuth.js (Google + Discord; planned) |
+| Payments | Stripe (planned) |
+| Deployment | Commercial hosting under assessment; not deployed |
+| CDN / DNS | Cloudflare candidate, domain/DNS unverified |
 
 ---
 
@@ -103,9 +107,9 @@ The entire `shorts/` production workspace stays local and is excluded from GitHu
 ## Getting Started (Local Development)
 
 ### Prerequisites
-- Node.js 20+ → https://nodejs.org
+- Exact tested Node.js version from `.nvmrc` (24.24.0) → https://nodejs.org
 - Git → https://git-scm.com
-- PostgreSQL 15+ (or use the free Neon.tech cloud DB)
+- SQLite via Prisma; PostgreSQL is not required for current local development.
 
 ### Setup
 
@@ -117,7 +121,7 @@ cd anime-manga-hub
 # 2. Set up the backend
 cd backend
 cp ../.env.example .env        # Fill in your values
-npm install
+npm ci
 npm run migrate                # Run database migrations
 npm run seed                   # Optional: seed sample data
 npm run dev                    # Starts on http://localhost:4000
@@ -125,11 +129,11 @@ npm run dev                    # Starts on http://localhost:4000
 # 3. Set up the frontend (new terminal)
 cd frontend
 cp ../.env.example .env.local  # Fill in your values
-npm install
+npm ci
 npm run dev                    # Starts on http://localhost:3000
 ```
 
-Open http://localhost:3000 — the frontend proxies API calls to port 4000 automatically.
+Open http://localhost:3000 — the frontend uses NEXT_PUBLIC_API_URL (default http://localhost:4000).
 
 ---
 

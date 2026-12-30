@@ -1,3 +1,14 @@
+# Production deployment gate — 2026-12-30
+
+Accepted baseline `02ba8669294a8604772c4bf3f5135bcf5ea7b255`, PR #42 merged, CI #105 successful. Both Vercel and Railway jobs remain unconditionally disabled. No hosting chosen or deployed; separate owner approval for all provisioning, expenditures, DNS edits, migrations, deployment and public launch.
+
+Actual frontend: Node 24.24.0, Next 16.5.3, React 19.3.1, App Router, filesystem JSON-front-matter Markdown loader, dynamic catalog and Next Image. Backend Express 4.22.3, Prisma 5.21.1 with SQLite migration and corrected build/start. Do not assume static export, Cloudflare adapter/Pages compatibility, or production PostgreSQL support. See [AMW-RR-02.1](AMW-RR-02.1.md) for feasibility and proposed native runtime test matrix.
+
+Build/install from each service root with npm ci; generate Prisma explicitly; backend build/type-check; frontend lint/type-check/build. Normal frontend start pins port 3000; map service target port accordingly or propose scoped change, never silently change accepted code. Backend honors PORT and FRONTEND_URL; NEXT_PUBLIC_API_URL must be correct at frontend build and runtime and reachable by browser clients over HTTPS. Persist SQLite on a mounted volume, test migration against disposable DB and backup/restore; newer database provider requires separate review. Do not run migrate dev, seed or reset against real data.
+
+Before public launch verify owner domain registration, DNS/TLS/redirects canonical www.animangawire.com, exact deploy source, resource budgets and commercial terms, cache data retention, privacy/consent, IP and catalog rights, catalog failure isolation, mobile/desktop, error pages, policies and approved articles. Stage with access restrictions/noindex; no live tracking or advertising. Rollback: prior verified artifact/revision and DB snapshot/restore rehearsal; historical beta.15/16 points are not proof of production suitability. No release/tags without independent owner gate.
+
+## Historical deployment note (superseded)
 # Production deployment gate
 Current frontend: Next.js 14 App Router, Node filesystem editorial loader, dynamic catalog and Next Image. Do not assume static export or Cloudflare Pages compatibility. Evaluate a commercially permitted Node-compatible host or Cloudflare Workers adapter in staging; verify supported Next version, filesystem content packaging, image handling, API connectivity, quotas and costs. Review security updates before exposing Next 14.2.16 publicly.
 Build from frontend with npm ci, npm run lint, npm run type-check, npm run build; start with npm start. Verify backend environment configuration against source and never commit secrets. Verify domain ownership, DNS, TLS, redirects and canonical host www.animangawire.com before enabling production. Keep deployment disabled until owner approval. Roll back to last validated release if checks fail.
