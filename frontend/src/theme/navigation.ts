@@ -1,5 +1,6 @@
 export const mainNavigation = [
   { href: "/", label: "Home" },
+  { href: "/articles", label: "Articles" },
   { href: "/anime", label: "Anime" },
   { href: "/manga", label: "Manga" },
   { href: "/search", label: "Search" }

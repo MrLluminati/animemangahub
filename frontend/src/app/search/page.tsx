@@ -5,11 +5,13 @@ import { ThemeBadge } from "@/components/theme/ThemeBadge";
 import { TitleCard } from "@/components/ui/TitleCard";
 import { searchCatalog, type SearchSort } from "@/lib/api";
 
+export const metadata = { title: "Search | AniManga Wire", robots: { index: false, follow: true } };
+
 type SearchPageProps = {
-  searchParams?: {
-    q?: string;
-    sort?: string;
-  };
+  searchParams: Promise<{
+    q?: string | string[];
+    sort?: string | string[];
+  }>;
 };
 
 function parseSort(value?: string): SearchSort {
@@ -21,8 +23,9 @@ function parseSort(value?: string): SearchSort {
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const query = searchParams?.q?.trim() ?? "";
-  const sort = parseSort(searchParams?.sort);
+  const { q, sort: requestedSort } = await searchParams;
+  const query = (Array.isArray(q) ? q[0] : q)?.trim() ?? "";
+  const sort = parseSort(Array.isArray(requestedSort) ? requestedSort[0] : requestedSort);
   const results = query ? await searchCatalog(query, sort) : [];
 
   return (

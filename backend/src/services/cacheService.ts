@@ -19,7 +19,7 @@ function buildExpiryDate(ttlSeconds: number) {
 
 function logCacheEvent(status: "hit" | "miss" | "stale" | "stale-fallback", key: string) {
   if (process.env.NODE_ENV !== "test") {
-    console.log(`[cache:${status}] ${key}`);
+    console.log(process.env.NODE_ENV === "development" ? `[cache:${status}] ${key}` : `[cache:${status}]`);
   }
 }
 
@@ -97,7 +97,7 @@ export async function getOrSetCacheWithMeta<T>(
   } catch (error) {
     if (cached) {
       logCacheEvent("stale-fallback", key);
-      console.warn(`[cache:stale-fallback] ${key}`, error);
+      if (process.env.NODE_ENV === "development") console.warn(`[cache:stale-fallback] ${key}`, error);
 
       return {
         data: JSON.parse(cached.payload) as T,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublishedArticles } from "@/lib/editorial";
 
 import { SurfaceLogo } from "@/components/brand/SurfaceLogo";
 import { SearchBox } from "@/components/search/SearchBox";
@@ -9,17 +10,23 @@ import { TitleCard } from "@/components/ui/TitleCard";
 import { brand } from "@/config/brand";
 import { getTopManga, getTrendingAnime } from "@/lib/api";
 
+export const metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: brand.websiteUrl, title: 'AniManga Wire — Anime News, Manga Updates & Release Dates', description: brand.description, siteName: brand.brandName, type: 'website' as const, images: [brand.banner.youtubePreview] }
+};
+
 export default async function HomePage() {
+  const articles = getPublishedArticles().slice(0, 6);
   const [anime, manga] = await Promise.all([
-    getTrendingAnime(),
-    getTopManga()
+    getTrendingAnime().catch(() => []),
+    getTopManga().catch(() => [])
   ]);
 
   return (
     <div className="space-y-12">
-      <SurfaceCard elevated className="p-8 md:p-12">
-        <div className="grid gap-8 lg:grid-cols-[1fr,320px] lg:items-center">
-          <div className="space-y-6">
+      <SurfaceCard elevated className="p-5 sm:p-8 md:p-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr),320px] lg:items-center">
+          <div className="min-w-0 space-y-6">
             <ThemeBadge>{brand.brandName}</ThemeBadge>
             <h1 className="anipulse-heading max-w-4xl text-4xl md:text-6xl">
               The discovery hub for anime and manga fans.
@@ -53,6 +60,11 @@ export default async function HomePage() {
         </div>
       </SurfaceCard>
 
+      {articles.length > 0 && <section>
+        <h2 className="anipulse-heading mb-5 text-2xl">Latest articles</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{articles.map(article => <SurfaceCard key={article.slug} className="p-5"><p className="text-sm">{article.category}</p><h3 className="text-xl font-semibold"><Link href={"/articles/" + article.slug}>{article.title}</Link></h3><p className="mt-2">{article.summary}</p></SurfaceCard>)}</div>
+        <Link href="/articles" className="mt-4 inline-block underline">All articles</Link>
+      </section>}
       <section>
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>

@@ -2,6 +2,9 @@ import { CatalogFilters } from "@/components/catalog/CatalogFilters";
 import { TitleCard } from "@/components/ui/TitleCard";
 import { getFilteredAnime, getTrendingAnime, type CatalogFilterParams } from "@/lib/api";
 
+// Third-party catalog indexing remains held pending rights and content review.
+export const metadata = { title: 'Anime | AniManga Wire', alternates: { canonical: '/anime' }, robots: { index: false, follow: true } };
+
 type PageSearchParams = Record<string, string | string[] | undefined>;
 
 const ANIME_STATUS_OPTIONS = [
@@ -27,8 +30,8 @@ function hasActiveFilters(filters: CatalogFilterParams) {
   return Boolean(filters.genre || filters.year || filters.status);
 }
 
-export default async function AnimePage({ searchParams }: { searchParams?: PageSearchParams }) {
-  const filters = getFilters(searchParams);
+export default async function AnimePage({ searchParams }: { searchParams: Promise<PageSearchParams> }) {
+  const filters = getFilters(await searchParams);
   const isFiltered = hasActiveFilters(filters);
   const anime = isFiltered ? await getFilteredAnime(filters) : await getTrendingAnime();
 

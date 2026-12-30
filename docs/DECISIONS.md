@@ -6,6 +6,12 @@ This file records decisions future agents should preserve unless the project own
 
 ---
 
+## 2026-12-29 — TV-02.4 provisional candidate controls (owner acceptance pending)
+
+- Publication requires sourced content and valid declared image metadata/files. Editorial authority, accuracy, rights and owner review remain separate.
+- Keep unreviewed third-party catalog and search pages noindex/follow while preserving discovery functionality; exclude catalog routes from sitemap until commercial rights/safety review and approval.
+- Detailed cache diagnostics/clearing only in explicit development, no raw keys in production cache event logging. Aggregate health remains. Search-cache retention, hosting logs, consent and legal review remain launch gates.
+
 ## Product Identity
 
 - Public name: AniManga Wire.

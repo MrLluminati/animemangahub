@@ -30,13 +30,13 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  alternates: { types: { 'application/rss+xml': '/rss.xml' } },
   metadataBase: new URL(brand.websiteUrl),
   title: "AniManga Wire — Anime News, Manga Updates & Release Dates",
   description: brand.description,
   openGraph: {
     title: "AniManga Wire — Anime News, Manga Updates & Release Dates",
     description: brand.description,
-    url: brand.websiteUrl,
     siteName: brand.brandName,
     images: [
       {

@@ -6,16 +6,19 @@ import { RelatedTitles } from "@/components/catalog/RelatedTitles";
 import { DetailHero } from "@/components/ui/DetailHero";
 import { getMangaById, getMangaRelations } from "@/lib/api";
 
+export const metadata = { title: 'Manga details | AniManga Wire', robots: { index: false, follow: true } };
+
 type MangaDetailPageProps = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
 export default async function MangaDetailPage({ params }: MangaDetailPageProps) {
+  const { id } = await params;
   const [manga, relations] = await Promise.all([
-    getMangaById(params.id),
-    getMangaRelations(params.id)
+    getMangaById(id),
+    getMangaRelations(id)
   ]);
 
   if (!manga) {

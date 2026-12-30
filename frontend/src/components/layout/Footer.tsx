@@ -12,17 +12,23 @@ const footerGroups = [
     ]
   },
   {
-    title: "Future sections",
+    title: "Editorial",
     links: [
-      { href: "/reviews", label: "Reviews" },
-      { href: "/guides", label: "Guides" },
-      { href: "/culture", label: "Culture" }
+      { href: "/articles", label: "Articles" },
+      { href: "/articles/category/guides", label: "Guides" },
+      { href: "/articles/category/culture", label: "Culture" },
+      { href: "/articles/category/news", label: "News" },
+      { href: "/articles/category/reviews", label: "Reviews" }
     ]
   },
   {
     title: "Policies",
     links: [
       { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Use" },
+      { href: "/copyright-policy", label: "Copyright" },
       { href: "/editorial-policy", label: "Editorial Policy" },
       { href: "/content-safety-policy", label: "Content Safety" }
     ]

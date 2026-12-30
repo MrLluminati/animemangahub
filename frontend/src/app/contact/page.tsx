@@ -1,0 +1,3 @@
+import { brand } from '@/config/brand';
+export const metadata = { title: "Contact | AniManga Wire", alternates: { canonical: '/contact' } };
+export default function Page() { return <div className="mx-auto max-w-3xl space-y-5"><h1 className="text-3xl font-bold">Contact</h1>{["For editorial enquiries, corrections, privacy requests, copyright concerns or commercial enquiries, contact us using the email below. Include the relevant page URL and enough information to identify your request."].map((paragraph,i) => <p key={i} className="leading-relaxed">{paragraph}</p>)}<p>Contact: <a className="underline" href={'mailto:'+brand.email}>{brand.email}</a></p></div>; }
